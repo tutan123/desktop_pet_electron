@@ -1,0 +1,38 @@
+/* renderer/styles/pet.css */
+#pet-container {
+  position: absolute;
+  width: 256px;
+  height: 256px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  cursor: grab;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.25));
+  transition: transform 150ms ease-out, filter 150ms ease-out;
+}
+#pet-container:hover {
+  transform: translate(-50%, -50%) scale(1.05);
+  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.35));
+}
+#pet-container:active { cursor: grabbing; }
+
+#pet {
+  width: 256px;
+  height: 256px;
+  background-repeat: no-repeat;
+  image-rendering: auto;
+  pointer-events: none;
+  transform-origin: center;
+  transition: transform 80ms ease-in;
+}
+#pet-container.blinking #pet { transform: scaleY(0.05); }
+#pet-container.idle-breathing {
+  animation: breathing 4s ease-in-out infinite;
+}
+@keyframes breathing {
+  0%, 100% { transform: translate(-50%, -50%) translateY(0) scale(1); }
+  50%      { transform: translate(-50%, -50%) translateY(-2px) scale(1.02); }
+}
+#pet-container.idle-breathing:hover {
+  animation-play-state: paused;
+}

@@ -1,0 +1,64 @@
+{
+  "name": "desktop-pet-cat",
+  "version": "1.0.0",
+  "description": "可爱的小猫桌面宠物",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder",
+    "build:win": "electron-builder --win",
+    "build:mac": "electron-builder --mac"
+  },
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^30.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.desktop.pet.cat",
+    "productName": "桌面宠物小猫",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**/*",
+      "sprite.webp",
+      "framefront.webp",
+      "sprite_jump.webp",
+      "sprite_happy.webp",
+      "sprite_float.webp",
+      "sprite_puff.webp",
+      "sprite_walk_front.webp",
+      "sprite_walk_back.webp",
+      "sprite_walk_left.webp",
+      "sprite_walk_right.webp"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "icon.ico",
+      "signAndEditExecutable": false
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "zip",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "icon.png",
+      "category": "public.app-category.entertainment"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}
